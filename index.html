@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday ma Pandu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Patrick+Hand&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #fff;
+      background: linear-gradient(135deg, #ff6b9d, #ff8e53, #a855f7, #f43f5e);
+      background-size: 300% 300%;
+      animation: gradientShift 12s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Full-bleed crossfading background photos */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: blur(8px) brightness(0.45);
+      transform: scale(1.06);
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+      z-index: -2;
+    }
+
+    .bg-layer.active {
+      opacity: 1;
+    }
+
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 80, 140, 0.25), rgba(40, 10, 50, 0.55));
+      z-index: -1;
+    }
+
+    /* Floating sparkles & balloons */
+    .floating-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .float-item {
+      position: absolute;
+      bottom: -40px;
+      font-size: 1.5rem;
+      opacity: 0.7;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.8;
+      }
+      90% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(20deg);
+        opacity: 0;
+      }
+    }
+
+    /* Screens */
+    .screen {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 60px;
+      text-align: center;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Opening Gift Screen */
+    .gift-box {
+      font-size: 6rem;
+      cursor: pointer;
+      animation: bounce 1.8s ease-in-out infinite;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+      user-select: none;
+      transition: transform 0.2s;
+    }
+
+    .gift-box:hover {
+      transform: scale(1.12);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-18px); }
+    }
+
+    .open-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.4rem, 7vw, 3.8rem);
+      margin-top: 16px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .open-subtitle {
+      font-size: 1rem;
+      margin-top: 8px;
+      opacity: 0.92;
+    }
+
+    .btn {
+      margin-top: 22px;
+      padding: 13px 28px;
+      border: none;
+      border-radius: 999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff4d8d, #ff8a3d);
+      box-shadow: 0 8px 25px rgba(255, 77, 141, 0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 30px rgba(255, 77, 141, 0.6);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Main Content Container */
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.6rem, 8vw, 4.2rem);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      margin-bottom: 6px;
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      opacity: 0.92;
+      margin-bottom: 28px;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 24px;
+      padding: 26px 20px;
+      margin-bottom: 26px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.25);
+    }
+
+    .section-heading {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      margin-bottom: 12px;
+      color: #ffe4ef;
+    }
+
+    /* Interactive Birthday Cake */
+    .cake-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .cake-emoji {
+      font-size: 4.5rem;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.25s ease;
+    }
+
+    .cake-emoji:hover {
+      transform: scale(1.1);
+    }
+
+    .candles {
+      font-size: 2rem;
+      letter-spacing: 6px;
+      cursor: pointer;
+    }
+
+    .candle-status {
+      font-size: 0.95rem;
+      opacity: 0.95;
+      min-height: 22px;
+    }
+
+    /* 3 Flip Memory Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .flip-card {
+      background: transparent;
+      height: 290px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front,
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .flip-front {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .flip-front img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .flip-hint {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 8px;
+      background: rgba(0, 0, 0, 0.45);
+      font-size: 0.82rem;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, rgba(255, 77, 141, 0.92), rgba(168, 85, 247, 0.92));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.35rem;
+      line-height: 1.5;
+    }
+
+    /* Reason I Love You */
+    .reason-text {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.45rem;
+      min-height: 52px;
+      margin: 12px 0;
+      color: #fff5f8;
+    }
+
+    /* Action Buttons Row */
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    /* Love Letter Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 5, 25, 0.78);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .letter-modal {
+      width: 100%;
+      max-width: 620px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: linear-gradient(145deg, #fff5f8, #ffe9f2);
+      color: #4a1932;
+      border-radius: 24px;
+      padding: 30px 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      border: 3px solid #ff8fb8;
+      text-align: left;
+      position: relative;
+    }
+
+    .letter-modal h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.2rem;
+      color: #d62865;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .letter-body {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.25rem;
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+
+    .close-btn {
+      position: sticky;
+      top: 0;
+      float: right;
+      border: none;
+      background: #ff4d8d;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* Confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 200;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background crossfading layers -->
+  <div class="bg-layer active" style="background-image: url('1000056293.jpg');"></div>
+  <div class="bg-layer" style="background-image: url('1000056286.jpg');"></div>
+  <div class="bg-layer" style="background-image: url('1000056296.jpg');"></div>
+  <div class="bg-overlay"></div>
+
+  <!-- Floating decorations -->
+  <div class="floating-container" id="floating-container"></div>
+
+  <!-- Confetti -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Opening Screen -->
+  <section class="screen" id="opening-screen">
+    <div class="gift-box" id="gift-box" role="button" aria-label="Open Birthday Gift">🎁</div>
+    <h1 class="open-title">A Special Surprise for Pandu</h1>
+    <p class="open-subtitle">Tap the gift box to open your birthday magic ✨</p>
+    <button class="btn" id="open-btn">Open My Surprise 💖</button>
+  </section>
+
+  <!-- Main Birthday Experience -->
+  <main class="screen hidden" id="main-screen">
+    <div class="container">
+      <h1 class="hero-title">Happy Birthday ma Pandu 💋❤️</h1>
+      <p class="hero-sub">Scroll down and enjoy every little surprise made just for you</p>
+
+      <!-- Interactive Cake Section -->
+      <div class="glass-card">
+        <h2 class="section-heading">Make a Wish &amp; Blow Out the Candles</h2>
+        <div class="cake-wrap">
+          <div class="candles" id="candles" title="Tap to blow out">🕯️🕯️🕯️</div>
+          <div class="cake-emoji" id="cake">🎂</div>
+          <div class="candle-status" id="candle-status">Tap the candles to make a wish!</div>
+        </div>
+      </div>
+
+      <!-- 3 Flip Memory Cards -->
+      <div class="glass-card">
+        <h2 class="section-heading">Tap Each Photo Card</h2>
+        <div class="cards-grid">
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <img src="1000056293.jpg" alt="Pandu photo 1">
+                <div class="flip-hint">Tap to flip 💌</div>
+              </div>
+              <div class="flip-back">
+                <p>Chinna kallu, sanaga ni muku, nuvu navvinapudu enta cute ga vuntavo nana 🫠</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <img src="1000056286.jpg" alt="Pandu photo 2">
+                <div class="flip-hint">Tap to flip 💌</div>
+              </div>
+              <div class="flip-back">
+                <p>Kopam lo kuda nuvu enta cute ga vuntavo telusa? Na bangaram ra nuvu 💛</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <img src="1000056296.jpg" alt="Pandu photo 3">
+                <div class="flip-hint">Tap to flip 💌</div>
+              </div>
+              <div class="flip-back">
+                <p>Metro dhigi vasthunte deva lokam nunchi vachina chinna pilla la anipinchav 🧚</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reason I Love You Dispenser -->
+      <div class="glass-card">
+        <h2 class="section-heading">Why You're So Special</h2>
+        <div class="reason-text" id="reason-text">Tap the button below for a sweet reason 💖</div>
+        <button class="btn" id="reason-btn">Tell Me Why ✨</button>
+      </div>
+
+      <!-- Grand Letter & Celebrations -->
+      <div class="glass-card">
+        <h2 class="section-heading">My Heart in Words</h2>
+        <div class="actions-row">
+          <button class="btn" id="letter-btn">Open Love Letter 💌</button>
+          <button class="btn btn-secondary" id="hug-btn">Send a Big Hug 🫂</button>
+          <button class="btn btn-secondary" id="confetti-btn">Celebrate Again 🎉</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Love Letter Modal -->
+  <div class="modal-backdrop hidden" id="letter-modal">
+    <div class="letter-modal">
+      <button class="close-btn" id="close-letter" aria-label="Close letter">✕</button>
+      <h2>For My Pandu ❤️</h2>
+      <div class="letter-body">Happy birthday ma Pandu 💋❤️🫂
+
+Nuvu eppudu happy ga vundali life lo ne tensions anni poyi chala chala Happy ga vundali ne face lo aa happiness kosam na praytnam nenu eppudu chesthuna vunta🥰. Niku telusu nana nuvu navvi napudu enta cute ga vuntavu oo chinna kallu🫣 sanaga ni muku1😗 ala chinna chinna pedhala😚 nuvu navvi napudu ala ne face lo anta bagintavu nana🫠. Niku kopam😤 lo kuda nuvu enta cute ga vuntavo tesulu nana. Na bagaram 💛ra nuvu. Niku gurthu vundi manam first time face 🫢face chusam kada nuvu ala metro dhigi vasthunta oka chinna pilla🧚 deva lokam lo nunchi na kosam vasthundhi antavu naku a feeling☺️ entha bagundhi tesulu nana. Nuvu alari 💃chesthunta nuvu enta baguntundi telusu aa niku ayina. Sare le kani nuvu Happy ga vundu adhi chalu naku 😘.
+
+Love you ra pandu ❤️💋🫂
+Many many more happy returns of the day ra 🫠</div>
+    </div>
+  </div>
+
+  <script>
+    // Crossfade background images every 5 seconds
+    const bgLayers = document.querySelectorAll('.bg-layer');
+    let bgIndex = 0;
+    setInterval(() => {
+      bgLayers[bgIndex].classList.remove('active');
+      bgIndex = (bgIndex + 1) % bgLayers.length;
+      bgLayers[bgIndex].classList.add('active');
+    }, 5000);
+
+    // Floating hearts, balloons & sparkles
+    const floatContainer = document.getElementById('floating-container');
+    const floatIcons = ['💖', '✨', '🎈', '💛', '🥰', '🌸', '💋'];
+    function spawnFloatItem(iconOverride) {
+      const el = document.createElement('div');
+      el.className = 'float-item';
+      el.textContent = iconOverride || floatIcons[Math.floor(Math.random() * floatIcons.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (1 + Math.random() * 1.4) + 'rem';
+      const duration = 6 + Math.random() * 6;
+      el.style.animationDuration = duration + 's';
+      floatContainer.appendChild(el);
+      setTimeout(() => el.remove(), duration * 1000);
+    }
+    setInterval(() => spawnFloatItem(), 900);
+
+    // Simple confetti effect
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let confettiPieces = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti(count = 110) {
+      const colors = ['#ff4d8d', '#ffd166', '#ffffff', '#a855f7', '#ff8e53', '#06d6a0'];
+      for (let i = 0; i < count; i++) {
+        confettiPieces.push({
+          x: Math.random() * canvas.width,
+          y: -10 - Math.random() * 120,
+          r: 4 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 6,
+          vy: 3 + Math.random() * 5,
+          angle: Math.random() * 360
+        });
+      }
+    }
+
+    function updateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiPieces.forEach((p, i) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.angle += 4;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.angle * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.4);
+        ctx.restore();
+        if (p.y > canvas.height + 20) confettiPieces.splice(i, 1);
+      });
+      requestAnimationFrame(updateConfetti);
+    }
+    updateConfetti();
+
+    // Open gift transition
+    const openingScreen = document.getElementById('opening-screen');
+    const mainScreen = document.getElementById('main-screen');
+    function openSurprise() {
+      launchConfetti(140);
+      openingScreen.classList.add('hidden');
+      mainScreen.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.getElementById('gift-box').addEventListener('click', openSurprise);
+    document.getElementById('open-btn').addEventListener('click', openSurprise);
+
+    // Interactive candles
+    const candles = document.getElementById('candles');
+    const candleStatus = document.getElementById('candle-status');
+    let candlesLit = true;
+    function toggleCandles() {
+      if (candlesLit) {
+        candles.textContent = '💨💨💨';
+        candleStatus.textContent = 'Yay! May every single wish come true, Pandu! 🎉';
+        launchConfetti(120);
+        candlesLit = false;
+      } else {
+        candles.textContent = '🕯️🕯️🕯️';
+        candleStatus.textContent = 'Candles relit! Tap again to blow them out.';
+        candlesLit = true;
+      }
+    }
+    candles.addEventListener('click', toggleCandles);
+    document.getElementById('cake').addEventListener('click', toggleCandles);
+
+    // Reason I Love You button
+    const reasons = [
+      'Your smile lights up every single moment of my life 🥰',
+      'Even when you get angry, you still look so cute 😤💛',
+      'I will never forget seeing you step off the metro like an angel 🧚',
+      'Your playful alari makes everything around you so much happier 💃',
+      'Because you are simply my bangaram, forever and always ❤️'
+    ];
+    let reasonIdx = 0;
+    document.getElementById('reason-btn').addEventListener('click', () => {
+      document.getElementById('reason-text').textContent = reasons[reasonIdx];
+      reasonIdx = (reasonIdx + 1) % reasons.length;
+      launchConfetti(40);
+    });
+
+    // Love letter modal
+    const modal = document.getElementById('letter-modal');
+    document.getElementById('letter-btn').addEventListener('click', () => {
+      modal.classList.remove('hidden');
+      launchConfetti(80);
+    });
+    document.getElementById('close-letter').addEventListener('click', () => {
+      modal.classList.add('hidden');
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.add('hidden');
+    });
+
+    // Big hug heart shower
+    document.getElementById('hug-btn').addEventListener('click', () => {
+      for (let i = 0; i < 20; i++) {
+        setTimeout(() => spawnFloatItem('🫂'), i * 70);
+        setTimeout(() => spawnFloatItem('❤️'), i * 90);
+      }
+    });
+
+    // Celebrate again
+    document.getElementById('confetti-btn').addEventListener('click', () => {
+      launchConfetti(160);
+    });
+  </script>
+</body>
+</html>
