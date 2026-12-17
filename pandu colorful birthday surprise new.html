@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Ma Pandu! 🎂💖🎉</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka, Pacifico, Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        script: ['Pacifico', 'cursive'],
+                        body: ['Quicksand', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            color: #fff;
+            background: #1a0b2e;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Animated Holographic Sunset-Festival Gradient Background */
+        .festival-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            background: linear-gradient(125deg, #ff5e7e, #ff9966, #a855f7, #06b6d4, #ec4899, #fbbf24);
+            background-size: 400% 400%;
+            animation: gradientShift 16s ease infinite;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Full-Bleed Crossfading Atmospheric Photo Layers */
+        .bg-photo-layer {
+            position: fixed;
+            inset: -16px;
+            z-index: -2;
+            background-size: cover;
+            background-position: center top;
+            opacity: 0;
+            filter: blur(8px) brightness(0.62) saturate(1.25);
+            transform: scale(1.06);
+            transition: opacity 2.2s ease-in-out, transform 8s ease-out;
+        }
+        .bg-photo-layer.active {
+            opacity: 0.42;
+            transform: scale(1.0);
+        }
+
+        /* Vibrant Frosted Overlay */
+        .bg-tint {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(circle at top, rgba(255, 255, 255, 0.08), rgba(20, 6, 36, 0.52));
+        }
+
+        /* Floating Balloons & Sparkles */
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(-6deg); opacity: 0; }
+            12% { opacity: 0.9; }
+            88% { opacity: 0.85; }
+            100% { transform: translateY(-15vh) rotate(10deg); opacity: 0; }
+        }
+        .floater {
+            position: fixed;
+            bottom: -60px;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp linear infinite;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.2));
+        }
+
+        /* Glassmorphic Holographic Card */
+        .holo-card {
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1.5px solid rgba(255, 255, 255, 0.38);
+            box-shadow: 0 20px 50px rgba(20, 4, 40, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        }
+
+        /* Rainbow Glow Button */
+        .btn-festival {
+            background: linear-gradient(135deg, #ff5e7e 0%, #fbbf24 50%, #a855f7 100%);
+            background-size: 200% 200%;
+            color: #fff;
+            font-family: 'Fredoka', sans-serif;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 10px 28px rgba(255, 94, 126, 0.45), 0 0 20px rgba(251, 191, 36, 0.35);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-position 0.4s ease, box-shadow 0.25s ease;
+        }
+        .btn-festival:hover {
+            transform: translateY(-3px) scale(1.04);
+            background-position: 100% 50%;
+            box-shadow: 0 14px 36px rgba(168, 85, 247, 0.55), 0 0 28px rgba(255, 94, 126, 0.55);
+        }
+        .btn-festival:active {
+            transform: scale(0.96);
+        }
+
+        /* Secondary Turquoise/Magenta Pill Button */
+        .btn-aqua {
+            background: linear-gradient(135deg, #06b6d4 0%, #ec4899 100%);
+            color: #fff;
+            font-family: 'Fredoka', sans-serif;
+            box-shadow: 0 10px 24px rgba(6, 182, 212, 0.4);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-aqua:hover {
+            transform: translateY(-3px) scale(1.04);
+        }
+        .btn-aqua:active {
+            transform: scale(0.96);
+        }
+
+        /* Opening Wrapped Gift Bounce */
+        @keyframes giftBounce {
+            0%, 100% { transform: translateY(0) rotate(-3deg) scale(1); }
+            25% { transform: translateY(-18px) rotate(4deg) scale(1.05); }
+            50% { transform: translateY(0) rotate(-2deg) scale(1); }
+            75% { transform: translateY(-10px) rotate(3deg) scale(1.03); }
+        }
+        .animate-gift {
+            animation: giftBounce 2.1s ease-in-out infinite;
+        }
+
+        /* 3D Flip Memory Cards */
+        .flip-container {
+            perspective: 1100px;
+            height: 360px;
+        }
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.75s cubic-bezier(0.34, 1.4, 0.64, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        .flip-container.flipped .flip-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-front, .flip-back {
+            position: absolute;
+            inset: 0;
+            border-radius: 1.5rem;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.55);
+            box-shadow: 0 18px 36px rgba(15, 5, 30, 0.35);
+        }
+        .flip-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(145deg, rgba(255, 94, 126, 0.92), rgba(168, 85, 247, 0.92), rgba(6, 182, 212, 0.88));
+        }
+
+        /* Cake Candle Flame */
+        @keyframes flicker {
+            0%, 100% { transform: translateX(-50%) scale(1) rotate(-3deg); }
+            50% { transform: translateX(-50%) scale(1.16, 0.9) rotate(4deg); }
+        }
+        .candle-flame {
+            position: absolute;
+            top: -26px;
+            left: 50%;
+            width: 15px;
+            height: 24px;
+            border-radius: 50% 50% 35% 35%;
+            background: radial-gradient(ellipse at bottom, #fffce0 15%, #fbbf24 55%, #ff5e7e 95%);
+            box-shadow: 0 0 18px #fbbf24, 0 0 32px rgba(255, 94, 126, 0.7);
+            animation: flicker 0.5s ease-in-out infinite;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .candle-flame.out {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.1);
+            animation: none;
+        }
+
+        /* Modal Pop */
+        .modal-pop {
+            animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.84) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Reason Card Bounce */
+        @keyframes popReason {
+            0% { transform: scale(0.88); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .reason-pop {
+            animation: popReason 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Custom Scrollbar for Love Letter */
+        .letter-scroll::-webkit-scrollbar { width: 6px; }
+        .letter-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.15); border-radius: 999px; }
+        .letter-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.7); border-radius: 999px; }
+
+        /* Toast Notification */
+        #toast {
+            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative">
+
+    <!-- Animated Holographic Sunset-Festival Gradient -->
+    <div class="festival-bg"></div>
+
+    <!-- Full-Bleed Crossfading Atmospheric Photos (Direct filenames for Netlify Drop) -->
+    <div id="bg-layer-0" class="bg-photo-layer active" style="background-image: url('1000056293.jpg');"></div>
+    <div id="bg-layer-1" class="bg-photo-layer" style="background-image: url('1000056286.jpg');"></div>
+    <div id="bg-layer-2" class="bg-photo-layer" style="background-image: url('1000056296.jpg');"></div>
+    <div class="bg-tint"></div>
+
+    <!-- Floating Balloons, Hearts & Sparkles Layer -->
+    <div id="floating-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-[1]" aria-hidden="true"></div>
+
+    <!-- =====================================================
+         1. OPENING GIFT BOX SURPRISE
+         ===================================================== -->
+    <section id="opening-screen" class="relative z-10 min-h-screen flex flex-col items-center justify-center p-6 text-center">
+        <div class="holo-card rounded-[2.5rem] max-w-md w-full p-8 sm:p-11">
+            <p class="uppercase tracking-[0.26em] text-xs font-bold text-amber-200 mb-3">A Special Birthday Festival</p>
+
+            <!-- Bouncing Wrapped Gift Box SVG -->
+            <div onclick="unwrapSurprise()" class="animate-gift inline-block cursor-pointer mb-5 drop-shadow-2xl">
+                <svg class="w-40 h-40 sm:w-44 sm:h-44 mx-auto" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Box Base -->
+                    <rect x="35" y="88" width="130" height="86" rx="14" fill="url(#boxGrad)" stroke="#fff" stroke-width="3"/>
+                    <!-- Ribbon Vertical -->
+                    <rect x="88" y="88" width="24" height="86" fill="#fde047"/>
+                    <!-- Box Lid -->
+                    <rect x="26" y="60" width="148" height="34" rx="10" fill="url(#lidGrad)" stroke="#fff" stroke-width="3"/>
+                    <!-- Lid Ribbon -->
+                    <rect x="88" y="60" width="24" height="34" fill="#fde047"/>
+                    <!-- Big Bow -->
+                    <path d="M100 60 C72 22 36 42 54 62 C66 74 90 62 100 60 Z" fill="#fde047" stroke="#fff" stroke-width="2.5"/>
+                    <path d="M100 60 C128 22 164 42 146 62 C134 74 110 62 100 60 Z" fill="#fde047" stroke="#fff" stroke-width="2.5"/>
+                    <circle cx="100" cy="58" r="11" fill="#ff5e7e" stroke="#fff" stroke-width="2.5"/>
+                    <!-- Sparkles -->
+                    <text x="16" y="48" font-size="24">✨</text>
+                    <text x="160" y="54" font-size="22">💖</text>
+                    <defs>
+                        <linearGradient id="boxGrad" x1="35" y1="88" x2="165" y2="174" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#ff5e7e"/>
+                            <stop offset="1" stop-color="#a855f7"/>
+                        </linearGradient>
+                        <linearGradient id="lidGrad" x1="26" y1="60" x2="174" y2="94" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#ec4899"/>
+                            <stop offset="1" stop-color="#06b6d4"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+
+            <h1 class="font-script text-4xl sm:text-5xl text-white drop-shadow-md mb-3 leading-snug">
+                Happy Birthday Pandu!
+            </h1>
+            <p class="font-body text-sm sm:text-base font-semibold text-white/90 mb-8">
+                A colorful box full of love, giggles & surprises is waiting just for you, Nana 💕
+            </p>
+
+            <button onclick="unwrapSurprise()" class="btn-festival w-full py-4 px-6 rounded-full text-lg sm:text-xl font-bold cursor-pointer">
+                Tap to Unwrap Pandu's Surprise 🎁
+            </button>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         MAIN COLORFUL BIRTHDAY EXPERIENCE
+         ===================================================== -->
+    <main id="main-app" class="hidden relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-14 sm:space-y-20">
+
+        <!-- HERO GREETING -->
+        <header class="text-center holo-card rounded-[2.5rem] p-7 sm:p-12">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-white/25 border border-white/50 text-xs font-bold uppercase tracking-[0.22em] text-amber-100 mb-4 shadow">
+                Celebrating My Bangaram 💛
+            </span>
+            <h1 class="font-script text-5xl sm:text-7xl text-white drop-shadow-lg mb-4 leading-tight">
+                Happy Birthday ma Pandu 💋❤️🫂
+            </h1>
+            <p class="font-display text-lg sm:text-2xl text-amber-100 font-medium max-w-2xl mx-auto">
+                Scroll down and unlock every single surprise made with all my heart for you! ✨
+            </p>
+        </header>
+
+        <!-- =================================================
+             SURPRISE 1: INTERACTIVE 3-TIER BIRTHDAY CAKE
+             ================================================= -->
+        <section class="holo-card rounded-[2.5rem] p-7 sm:p-12 text-center">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-pink-500/40 border border-white/40 text-xs font-bold uppercase tracking-widest mb-2">
+                Surprise #1
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white drop-shadow mb-2">
+                Blow Out Your Birthday Candles 🎂
+            </h2>
+            <p id="cake-status" class="font-body text-sm sm:text-base font-semibold text-amber-100 mb-10">
+                Tap each glowing candle flame to blow it out & make a wish! (3 left)
+            </p>
+
+            <!-- CSS 3-Tier Interactive Birthday Cake -->
+            <div class="relative mx-auto w-64 sm:w-80 pt-10 pb-2 select-none">
+                <!-- Candles Row -->
+                <div class="flex justify-center gap-8 sm:gap-10 mb-0 relative z-20">
+                    <!-- Candle 1 -->
+                    <button onclick="blowCandle(0)" class="relative w-4 h-12 rounded-t-md bg-gradient-to-b from-amber-200 via-pink-400 to-purple-500 border border-white/70 cursor-pointer hover:scale-110 transition" title="Tap to blow out!">
+                        <div id="flame-0" class="candle-flame"></div>
+                    </button>
+                    <!-- Candle 2 -->
+                    <button onclick="blowCandle(1)" class="relative w-4 h-14 -mt-2 rounded-t-md bg-gradient-to-b from-cyan-200 via-yellow-300 to-pink-500 border border-white/70 cursor-pointer hover:scale-110 transition" title="Tap to blow out!">
+                        <div id="flame-1" class="candle-flame"></div>
+                    </button>
+                    <!-- Candle 3 -->
+                    <button onclick="blowCandle(2)" class="relative w-4 h-12 rounded-t-md bg-gradient-to-b from-pink-200 via-purple-400 to-cyan-400 border border-white/70 cursor-pointer hover:scale-110 transition" title="Tap to blow out!">
+                        <div id="flame-2" class="candle-flame"></div>
+                    </button>
+                </div>
+
+                <!-- Top Tier -->
+                <div class="mx-auto w-32 sm:w-40 h-12 rounded-t-2xl bg-gradient-to-r from-pink-400 via-rose-300 to-amber-300 border-2 border-white/70 shadow-lg relative overflow-hidden">
+                    <div class="absolute top-0 inset-x-0 h-4 bg-white/90 rounded-b-xl"></div>
+                </div>
+                <!-- Middle Tier -->
+                <div class="mx-auto w-44 sm:w-56 h-14 -mt-1 rounded-t-xl bg-gradient-to-r from-purple-500 via-fuchsia-400 to-pink-400 border-2 border-white/70 shadow-lg relative overflow-hidden flex items-center justify-center">
+                    <div class="absolute top-0 inset-x-0 h-4 bg-amber-100 rounded-b-xl"></div>
+                    <span class="font-display text-xs tracking-widest uppercase text-white font-bold pt-2">Ma Pandu 💕</span>
+                </div>
+                <!-- Bottom Tier -->
+                <div class="mx-auto w-56 sm:w-72 h-16 -mt-1 rounded-t-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-purple-500 border-2 border-white/70 shadow-xl relative overflow-hidden flex items-center justify-center">
+                    <div class="absolute top-0 inset-x-0 h-4 bg-white rounded-b-xl"></div>
+                    <span class="text-lg tracking-[0.4em] pt-2">✨💖✨</span>
+                </div>
+                <!-- Cake Stand -->
+                <div class="mx-auto w-64 sm:w-80 h-4 rounded-full bg-white/90 shadow-2xl border border-amber-200"></div>
+            </div>
+        </section>
+
+        <!-- =================================================
+             SURPRISE 2: FLIP MEMORY CARDS (Direct .jpg filenames)
+             ================================================= -->
+        <section class="text-center">
+            <div class="holo-card inline-block rounded-full px-6 py-2 mb-3">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-200">Surprise #2</span>
+            </div>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-white drop-shadow-lg mb-2">
+                Flip Your Memory Cards 🃏✨
+            </h2>
+            <p class="font-body text-sm sm:text-base font-semibold text-white/90 mb-9">
+                Tap each photo card to flip and reveal a sweet compliment!
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <!-- Flip Card 1: 1000056293.jpg -->
+                <div class="flip-container" onclick="flipCard(this)">
+                    <div class="flip-inner">
+                        <div class="flip-front bg-purple-900">
+                            <img src="1000056293.jpg" alt="Pandu Memory 1" class="w-full h-full object-cover object-top">
+                            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/75 via-black/30 to-transparent text-left">
+                                <p class="font-display text-lg font-bold text-white">So Graceful 💜</p>
+                                <p class="text-xs text-amber-200 font-semibold">Tap to flip ✨</p>
+                            </div>
+                        </div>
+                        <div class="flip-back p-6 flex flex-col items-center justify-center text-center">
+                            <span class="text-4xl mb-3">🧚‍♀️</span>
+                            <h3 class="font-script text-3xl text-amber-200 mb-3">Deva Lokam Pilla</h3>
+                            <p class="font-body text-base font-semibold text-white leading-relaxed">
+                                “Nuvu ala metro dhigi vasthunta oka chinna pilla deva lokam lo nunchi na kosam vasthundhi antavu — aa feeling entha bagundho tesulu nana!”
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flip Card 2: 1000056286.jpg -->
+                <div class="flip-container" onclick="flipCard(this)">
+                    <div class="flip-inner">
+                        <div class="flip-front bg-blue-900">
+                            <img src="1000056286.jpg" alt="Pandu Memory 2" class="w-full h-full object-cover object-top">
+                            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/75 via-black/30 to-transparent text-left">
+                                <p class="font-display text-lg font-bold text-white">That Cute Smile 💙</p>
+                                <p class="text-xs text-amber-200 font-semibold">Tap to flip ✨</p>
+                            </div>
+                        </div>
+                        <div class="flip-back p-6 flex flex-col items-center justify-center text-center">
+                            <span class="text-4xl mb-3">🫣</span>
+                            <h3 class="font-script text-3xl text-amber-200 mb-3">Chinna Kallu & Smile</h3>
+                            <p class="font-body text-base font-semibold text-white leading-relaxed">
+                                “Chinna kallu, sanaga ni muku, chinna chinna pedhala tho nuvu navvinapudu enta cute ga vuntavo telusa nana! 🫠”
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flip Card 3: 1000056296.jpg -->
+                <div class="flip-container" onclick="flipCard(this)">
+                    <div class="flip-inner">
+                        <div class="flip-front bg-rose-900">
+                            <img src="1000056296.jpg" alt="Pandu Memory 3" class="w-full h-full object-cover object-top">
+                            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/75 via-black/30 to-transparent text-left">
+                                <p class="font-display text-lg font-bold text-white">Pure Magic ❤️</p>
+                                <p class="text-xs text-amber-200 font-semibold">Tap to flip ✨</p>
+                            </div>
+                        </div>
+                        <div class="flip-back p-6 flex flex-col items-center justify-center text-center">
+                            <span class="text-4xl mb-3">💛</span>
+                            <h3 class="font-script text-3xl text-amber-200 mb-3">Na Bangaram Ra</h3>
+                            <p class="font-body text-base font-semibold text-white leading-relaxed">
+                                “Niku kopam lo kuda, alari chesthuna kuda nuvu enta baguntavo telusa ra! Always stay this happy 💋❤️”
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================
+             SURPRISE 3: MAGIC "REASON I LOVE YOU" DISPENSER
+             ================================================= -->
+        <section class="holo-card rounded-[2.5rem] p-7 sm:p-12 text-center">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-cyan-500/40 border border-white/40 text-xs font-bold uppercase tracking-widest mb-2">
+                Surprise #3
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white drop-shadow mb-3">
+                Tap for a Reason I Love You 💖
+            </h2>
+
+            <div id="reason-box" class="min-h-[110px] max-w-xl mx-auto my-6 p-6 rounded-3xl bg-white/20 border-2 border-white/45 shadow-inner flex items-center justify-center">
+                <p id="reason-text" class="font-display text-xl sm:text-2xl text-white font-medium leading-snug">
+                    Press the magic button below to reveal a cute reason ✨
+                </p>
+            </div>
+
+            <button onclick="nextReason()" class="btn-aqua px-8 py-3.5 rounded-full text-base sm:text-lg font-bold cursor-pointer">
+                Dispense Love Reason 💕 (<span id="reason-counter">1/6</span>)
+            </button>
+        </section>
+
+        <!-- =================================================
+             SURPRISE 4: GRAND GLOWING LOVE LETTER ENVELOPE
+             ================================================= -->
+        <section class="holo-card rounded-[2.5rem] p-8 sm:p-12 text-center border-2 border-amber-200/70">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-amber-400/40 border border-white/50 text-xs font-bold uppercase tracking-widest mb-3">
+                Surprise #4 • The Heart of This Gift
+            </span>
+            <div class="text-5xl mb-3">💌</div>
+            <h2 class="font-script text-4xl sm:text-5xl text-white drop-shadow mb-3">
+                My Letter For You, Pandu
+            </h2>
+            <p class="font-body text-sm sm:text-base font-semibold text-white/90 max-w-lg mx-auto mb-7">
+                Everything I feel for you, written straight from my heart to yours.
+            </p>
+            <button onclick="openLetterModal()" class="btn-festival px-10 py-4 rounded-full text-lg font-bold cursor-pointer">
+                Open Full Love Letter ❤️
+            </button>
+        </section>
+
+        <!-- =================================================
+             SURPRISE 5: VIRTUAL HUG & FIREWORKS FINALE
+             ================================================= -->
+        <footer class="holo-card rounded-[2.5rem] p-8 sm:p-12 text-center">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-fuchsia-500/40 border border-white/40 text-xs font-bold uppercase tracking-widest mb-3">
+                Surprise #5 • Celebrate!
+            </span>
+            <h2 class="font-script text-4xl sm:text-5xl text-amber-200 drop-shadow mb-3">
+                Many Many More Happy Returns Ra 🫠
+            </h2>
+            <p class="font-body text-sm sm:text-base font-semibold text-white/90 mb-8">
+                Love you forever, ma Pandu ❤️💋🫂
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <button onclick="sendVirtualHug()" class="btn-festival px-8 py-4 rounded-full text-base sm:text-lg font-bold cursor-pointer">
+                    Send Virtual Hug 🫂
+                </button>
+                <button onclick="launchFireworks()" class="btn-aqua px-8 py-4 rounded-full text-base sm:text-lg font-bold cursor-pointer">
+                    Launch Fireworks 🎆
+                </button>
+            </div>
+        </footer>
+    </main>
+
+    <!-- =====================================================
+         LOVE LETTER MODAL (EXACT VERBATIM MESSAGE)
+         ===================================================== -->
+    <div id="letterModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-purple-950/75 backdrop-blur-md" onclick="closeLetterModal()">
+        <div class="modal-pop relative max-w-2xl w-full max-h-[88vh] flex flex-col rounded-[2rem] bg-gradient-to-br from-[#ff5e7e] via-[#a855f7] to-[#06b6d4] p-1 shadow-2xl" onclick="event.stopPropagation()">
+            <div class="rounded-[1.85rem] bg-[#1e0b36]/92 backdrop-blur-xl p-6 sm:p-9 flex flex-col max-h-[86vh] relative">
+                <button onclick="closeLetterModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/20 hover:bg-white/35 text-white font-bold transition cursor-pointer">✕</button>
+
+                <div class="text-center shrink-0 mb-4">
+                    <span class="text-4xl">💌</span>
+                    <h3 class="font-script text-4xl sm:text-5xl text-amber-200 mt-1">For Ma Pandu</h3>
+                </div>
+
+                <div class="letter-scroll overflow-y-auto px-4 sm:px-6 py-5 rounded-2xl bg-white/10 border border-white/25 text-left text-[15px] sm:text-lg font-medium text-white leading-relaxed whitespace-pre-line mb-6">Happy birthday ma Pandu 💋❤️🫂
+
+Nuvu eppudu happy ga vundali life lo ne tensions anni poyi chala chala Happy ga vundali ne face lo aa happiness kosam na praytnam nenu eppudu chesthuna vunta🥰. Niku telusu nana nuvu navvi napudu enta cute ga vuntavu oo chinna kallu🫣 sanaga ni muku1😗 ala chinna chinna pedhala😚 nuvu navvi napudu ala ne face lo anta bagintavu nana🫠. Niku kopam😤 lo kuda nuvu enta cute ga vuntavo tesulu nana. Na bagaram 💛ra nuvu. Niku gurthu vundi manam first time face 🫢face chusam kada nuvu ala metro dhigi vasthunta oka chinna pilla🧚 deva lokam lo nunchi na kosam vasthundhi antavu naku a feeling☺️ entha bagundhi tesulu nana. Nuvu alari 💃chesthunta nuvu enta baguntundi telusu aa niku ayina. Sare le kani nuvu Happy ga vundu adhi chalu naku 😘.
+
+Love you ra pandu ❤️💋🫂
+Many many more happy returns of the day ra 🫠</div>
+
+                <div class="text-center shrink-0">
+                    <button onclick="closeLetterModal()" class="btn-festival px-8 py-3 rounded-full text-base font-bold cursor-pointer">
+                        Keep Close to My Heart ❤️
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WISH POPUP FOR ALL CANDLES BLOWN OUT -->
+    <div id="wishModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-purple-950/70 backdrop-blur-md" onclick="closeWishModal()">
+        <div class="modal-pop holo-card rounded-[2rem] max-w-md w-full p-8 text-center border-2 border-amber-200/80" onclick="event.stopPropagation()">
+            <div class="text-5xl mb-3">🌟🎂🌟</div>
+            <h3 class="font-script text-4xl text-amber-200 mb-3">All Wishes Made!</h3>
+            <p class="font-body text-base sm:text-lg font-semibold text-white leading-relaxed mb-6">
+                May every single dream in your heart come true this year, ma Pandu! Nuvu eppudu navvuthu happy ga vundali 💛❤️
+            </p>
+            <button onclick="closeWishModal()" class="btn-festival px-8 py-3 rounded-full text-base font-bold cursor-pointer">
+                Yay! Thank You 💖
+            </button>
+        </div>
+    </div>
+
+    <!-- WARM HUG TOAST -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 -translate-y-4 opacity-0 pointer-events-none z-50 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#ff5e7e] via-[#a855f7] to-[#06b6d4] border-2 border-white/70 shadow-2xl text-white font-display font-semibold text-base sm:text-lg whitespace-nowrap">
+        🫂 Tightest warm hug for my Pandu! Love you so much! ❤️
+    </div>
+
+    <script>
+        // Crossfade the 3 full-bleed atmospheric background photos every 6 seconds
+        let bgIdx = 0;
+        function startBgCrossfade() {
+            setInterval(() => {
+                document.getElementById(`bg-layer-${bgIdx}`).classList.remove('active');
+                bgIdx = (bgIdx + 1) % 3;
+                document.getElementById(`bg-layer-${bgIdx}`).classList.add('active');
+            }, 6000);
+        }
+
+        // Floating Balloons, Hearts & Sparkles
+        function spawnFloaters() {
+            const layer = document.getElementById('floating-layer');
+            const items = ['🎈', '💖', '✨', '🎉', '💕', '🌸', '💛', '🎊'];
+            for (let i = 0; i < 22; i++) {
+                const el = document.createElement('span');
+                el.className = 'floater';
+                el.textContent = items[i % items.length];
+                el.style.left = `${Math.random() * 96}%`;
+                el.style.fontSize = `${18 + Math.random() * 20}px`;
+                el.style.animationDuration = `${9 + Math.random() * 9}s`;
+                el.style.animationDelay = `${Math.random() * 11}s`;
+                layer.appendChild(el);
+            }
+        }
+
+        // Unwrap Gift Box & Reveal Main Experience
+        function unwrapSurprise() {
+            launchFireworks();
+            document.getElementById('opening-screen').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Surprise 1: Interactive 3-Tier Cake Candles
+        const candlesOut = [false, false, false];
+        function blowCandle(i) {
+            if (candlesOut[i]) return;
+            candlesOut[i] = true;
+            document.getElementById(`flame-${i}`).classList.add('out');
+            confettiBurst(45);
+
+            const remaining = candlesOut.filter(c => !c).length;
+            const status = document.getElementById('cake-status');
+            if (remaining > 0) {
+                status.textContent = `Yay! Make another wish... (${remaining} candle${remaining > 1 ? 's' : ''} left) ✨`;
+            } else {
+                status.textContent = "All candles blown out! Happy Birthday, Pandu! 🎉💖";
+                launchFireworks();
+                setTimeout(() => {
+                    const wm = document.getElementById('wishModal');
+                    wm.classList.remove('hidden');
+                    wm.classList.add('flex');
+                }, 500);
+            }
+        }
+
+        function closeWishModal() {
+            const wm = document.getElementById('wishModal');
+            wm.classList.add('hidden');
+            wm.classList.remove('flex');
+        }
+
+        // Surprise 2: Flip Memory Cards
+        function flipCard(el) {
+            el.classList.toggle('flipped');
+            confettiBurst(25);
+        }
+
+        // Surprise 3: Magic Reason Dispenser
+        const reasons = [
+            "Your adorable smile that makes my whole day brighter 😊✨",
+            "Those cute chinna kallu, sanaga ni muku & sweet pedhala 🫣😚",
+            "The way you look so cute even when you're angry (kopam) 😤💛",
+            "Your playful alari that always makes me laugh non-stop 💃🎉",
+            "The magical first time you stepped off the metro like an angel from deva lokam 🧚",
+            "Simply because you are my bangaram & my favorite person ever ❤️🫂"
+        ];
+        let reasonIdx = 0;
+
+        function nextReason() {
+            const textEl = document.getElementById('reason-text');
+            const counterEl = document.getElementById('reason-counter');
+            textEl.classList.remove('reason-pop');
+            void textEl.offsetWidth; // trigger reflow
+            textEl.textContent = reasons[reasonIdx];
+            textEl.classList.add('reason-pop');
+            counterEl.textContent = `${reasonIdx + 1}/${reasons.length}`;
+            reasonIdx = (reasonIdx + 1) % reasons.length;
+            confettiBurst(30);
+        }
+
+        // Surprise 4: Love Letter Modal
+        function openLetterModal() {
+            const lm = document.getElementById('letterModal');
+            lm.classList.remove('hidden');
+            lm.classList.add('flex');
+            confettiBurst(55);
+        }
+
+        function closeLetterModal() {
+            const lm = document.getElementById('letterModal');
+            lm.classList.add('hidden');
+            lm.classList.remove('flex');
+        }
+
+        // Surprise 5: Virtual Hug Heart Shower
+        function sendVirtualHug() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('opacity-0', '-translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            confettiBurst(110);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3400);
+        }
+
+        // Confetti Helpers
+        function confettiBurst(count = 60) {
+            if (typeof confetti !== 'function') return;
+            confetti({
+                particleCount: count,
+                spread: 80,
+                origin: { y: 0.65 },
+                colors: ['#ff5e7e', '#fbbf24', '#a855f7', '#06b6d4', '#ec4899', '#ffffff']
+            });
+        }
+
+        function launchFireworks() {
+            if (typeof confetti !== 'function') return;
+            const end = Date.now() + 1800;
+            const colors = ['#ff5e7e', '#fbbf24', '#a855f7', '#06b6d4', '#ffffff'];
+            (function frame() {
+                confetti({
+                    particleCount: 6,
+                    angle: 60,
+                    spread: 65,
+                    origin: { x: 0 },
+                    colors
+                });
+                confetti({
+                    particleCount: 6,
+                    angle: 120,
+                    spread: 65,
+                    origin: { x: 1 },
+                    colors
+                });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            })();
+        }
+
+        window.onload = function () {
+            spawnFloaters();
+            startBgCrossfade();
+        };
+    </script>
+</body>
+</html>
